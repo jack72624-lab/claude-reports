@@ -5035,7 +5035,7 @@
         <text x="54" y="74" class="t-dim" font-size="10" font-weight="600">01 / 案場</text>
 
         <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-1" x="40" y="178" width="826" height="106" rx="10" class="c-lane" stroke-width="1"/>
-        <text x="54" y="200" class="t-dim" font-size="10" font-weight="600">02 / 散客</text>
+        <text x="54" y="200" class="t-dim" font-size="10" font-weight="600">02 / 訂單</text>
 
         <rect data-graph-role="structural-frame" data-composition-frame-kind="lane" data-composition-frame-id="lane-2" x="40" y="304" width="826" height="106" rx="10" class="c-lane" stroke-width="1"/>
         <text x="54" y="326" class="t-dim" font-size="10" font-weight="600">03 / 耗材</text>
@@ -5122,8 +5122,8 @@
         <text data-detail="fine" x="807.6" y="142" class="t-backend" font-size="7" text-anchor="middle">預設回原處</text>
         </g>
 
-        <g id="node-retail" data-node-id="retail" data-node-label="散客訂單" tabindex="0" role="button" aria-label="聚焦散客訂單，開單、揀貨、寄出, 散客 › 需求進來、先對庫存" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="開單、揀貨、寄出" data-node-tag="寄出才扣庫存" data-node-context="散客 › 需求進來、先對庫存">
-          <title>散客訂單 · 開單、揀貨、寄出 · 散客 › 需求進來、先對庫存 · 寄出才扣庫存</title>
+        <g id="node-retail" data-node-id="retail" data-node-label="訂單" tabindex="0" role="button" aria-label="聚焦訂單，開單、揀貨、寄出, 訂單 › 需求進來、先對庫存" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="開單、揀貨、寄出" data-node-tag="寄出才扣庫存" data-node-context="訂單 › 需求進來、先對庫存">
+          <title>訂單 · 開單、揀貨、寄出 · 訂單 › 需求進來、先對庫存 · 寄出才扣庫存</title>
           <rect x="48" y="212" width="92" height="68" rx="6" class="c-mask"/>
           <rect x="48" y="212" width="92" height="68" rx="6" class="c-frontend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(54 218) scale(0.6875)">
@@ -5132,7 +5132,7 @@
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="94" y="233" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">散客訂單</text>
+          <text data-node-label="" data-detail-anchor="" x="94" y="233" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">訂單</text>
           <text data-detail="context" x="94" y="250" class="t-muted" font-size="8" text-anchor="middle">開單、揀貨、寄出</text>
         <text data-detail="fine" x="94" y="268" class="t-frontend" font-size="7" text-anchor="middle">寄出才扣庫存</text>
         </g>
@@ -5455,7 +5455,7 @@
           <li>&bull; 到貨、報廢、退回廠商沒照片送不出；帶去案場、回庫可以後補</li>
           <li>&bull; 帶去案場時壞的可以開送修單，修好或沒壞的回公司庫（只收設備）</li>
           <li>&bull; 賣掉、報廢、退回廠商也都算出庫；找不到的料走盤點差額</li>
-          <li>&bull; 盤點按完成就直接寫進帳，有差額會通知老闆；少掉的找到了可以補回</li>
+          <li>&bull; 盤點按完成就直接寫進帳，有差額會通知老闆；少掉的找到了可以補回；完成後發現某一樣數錯，可以在單上改那一樣</li>
           <li>&bull; 記錯了用作廢：原本那筆不刪，另記一筆反過來的抵掉</li>
         </ul>
       </div>
@@ -5466,10 +5466,10 @@
           <h3>把公司三張圖併成這一張</h3>
         </div>
         <ul>
-          <li>&bull; 商品叫貨流程：案場需求那條＋散客訂單那條</li>
+          <li>&bull; 商品叫貨流程：案場需求那條＋訂單那條</li>
           <li>&bull; 商品庫存管理：新料號建檔、案場出庫、剩餘回庫、盤點</li>
           <li>&bull; 料號只分兩種：設備（含配件）、耗材</li>
-          <li>&bull; 耗材不點數量：缺了就回報缺料，照樣能叫貨、錢記得到</li>
+          <li>&bull; 耗材不點數量：缺了就回報缺料（報錯可以撤回），照樣能叫貨、錢記得到</li>
           <li>&bull; 叫貨時可以打名字新增一次性的臨時料號，用完歸零就從庫存清單消失</li>
         </ul>
       </div>
