@@ -212,7 +212,10 @@ export const host = {
     // 被放慢時切成小步算，碰撞才不會穿過去
     const steps = Math.ceil(dt / 0.05);
     for (let i = 0; i < steps; i++) this.step(dt / steps);
-    this.snapshot();
+    // 世界照樣每 50ms 算一次，但現況每 100ms 才送一次：Supabase 免費方案每秒 100 則上限（見 js/net.js 開頭）
+    // 中間發生的事件（G.ev）會留著，下一次送現況時一起帶
+    this.snapAcc = (this.snapAcc || 0) + dt;
+    if (this.snapAcc >= 0.1) { this.snapAcc = 0; this.snapshot(); }
   },
 
   step(dt) {

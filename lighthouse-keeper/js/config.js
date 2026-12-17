@@ -11,7 +11,11 @@ export const AIM_MIN = 0.18, AIM_MAX = Math.PI - 0.18;  // 燈能轉的範圍（
 export const LAMP_TURN = 1.25;               // 燈每秒最多轉幾弧度。轉太快就不用溝通了
 export const BEAM_HALF = 0.15;               // 光束半角
 export const BASE_RANGE = 620;               // 電力 1、沒霧時光能照多遠
-export const PREFIX = 'lighthouse-keeper-coop-'; // 配對伺服器上的房間 ID 前綴，避免跟別人撞名
+export const PREFIX = 'lighthouse-keeper-coop-'; // Supabase 頻道名前綴＋房號，避免跟別人撞名
+// Supabase 專案（Jack 12-17 開的免費專案）。publishable key 本來就是給瀏覽器用的公開 key，可以放公開網頁；
+// secret／service_role key 絕對不能放這裡
+export const SB_URL = 'https://fhvlfoeudwwsrqpksttx.supabase.co';
+export const SB_KEY = 'sb_publishable_Qe_AV7bbDGGleNTD0PPFlg_8EERNMOI';
 export const MAX_WRECK = 3;
 
 export const ROLE_INFO = {

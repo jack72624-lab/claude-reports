@@ -282,8 +282,8 @@
 
 <section id="overlay" hidden><div class="ov-box" id="ov-box"></div></section>
 
-<!-- PeerJS：瀏覽器對瀏覽器直接連線。配對時借用 PeerJS 免費的公開配對伺服器，遊戲資料不經過它 -->
-<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<!-- Supabase Realtime：大家連到 Supabase 伺服器、由它轉送訊息，不用瀏覽器直連（js/net.js）。版本鎖死、用 jsDelivr -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

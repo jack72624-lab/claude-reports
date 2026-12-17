@@ -43,7 +43,7 @@ export function showLobbyEntry() {
   $('lobby').hidden = false; $('game').hidden = true; $('overlay').hidden = true;
   $('lobby-entry').hidden = false; $('lobby-room').hidden = true;
   view.phase = 'lobby'; view.myRoles = []; view.S = null;
-  net.conns.clear(); net.hostConn = null;
+  net.conns.clear();
   $('btn-host').disabled = $('btn-join').disabled = false;
 }
 export function enterRoomUI() {

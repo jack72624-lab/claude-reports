@@ -1,10 +1,10 @@
 // 每個人的畫面端（房主也是）：收房主送來的訊息，換成畫面上的變化。
 import { $, NIGHTS, SHIP_TYPES, AIM_MIN, AIM_MAX, clamp, angDiff, lampTurn } from './config.js';
 import { net, view, has } from './state.js';
-import { send } from './net.js';
+import { send, leave } from './net.js';
 import { sfx } from './sfx.js';
 import {
-  setStatus, enterRoomUI, renderLobbyRoom, buildPanel, renderTeam, showLobbyRoom, showGame,
+  setStatus, enterRoomUI, showLobbyEntry, renderLobbyRoom, buildPanel, renderTeam, showLobbyRoom, showGame,
   renderOverlay, toast, keyTurn,
 } from './ui.js';
 import { onNight, fxSaved, fxWreck, fxBell, chartFxBell } from './scene.js';
@@ -16,9 +16,9 @@ export function onHostMsg(m) {
     case 'ping': return;
     case 'reject':
       net.rejected = true;
+      leave();
+      showLobbyEntry(); // 在房裡被移出（斷線太久）也回入口；本來就在入口的話只是把按鈕放回來
       setStatus('entry-status', m.why, true);
-      $('btn-host').disabled = $('btn-join').disabled = false;
-      if (net.peer) net.peer.destroy();
       return;
     case 'roster': {
       view.roster = m.players; view.hostId = m.hostId;
@@ -32,12 +32,16 @@ export function onHostMsg(m) {
       renderTeam();
       return;
     }
-    case 'night':
+    case 'night': {
+      const key = JSON.stringify(m.rocks);
+      if (key === view.rocksKey) break; // 斷線接回時房主補送的、我早就有了
+      view.rocksKey = key;
       view.rocks = m.rocks;
       view.disp.clear();
       view.localAim = view.mouseAim = Math.PI / 2;
       onNight(m.rocks);
       return;
+    }
     case 's': onSnapshot(m); return;
   }
 }
@@ -76,17 +80,19 @@ function onEvent(e) {
 }
 
 // 每幀：燈的角度、船的顯示位置都往房主給的值平滑靠過去
-let lastAimSent = 0;
+let lastAimSent = 0, lastAimV = null;
 export function updateLocal(dt, now) {
   const S = view.S;
   if (has('lamp') && S.ph === 'play') {
     // 方向鍵：把目標角度往那邊推
     if (keyTurn.left) view.mouseAim = clamp(view.mouseAim + 1.6 * dt, AIM_MIN, AIM_MAX);
     if (keyTurn.right) view.mouseAim = clamp(view.mouseAim - 1.6 * dt, AIM_MIN, AIM_MAX);
-    // 掌燈的人自己畫面上立刻轉，再每 50ms 告訴房主一次
+    // 掌燈的人自己畫面上立刻轉，再每 150ms、而且角度有變才告訴房主
+    // （Supabase 免費方案每秒 100 則上限，一則會被房間裡每個人各算一次，見 js/net.js 開頭）
+    // 斷線中送不出去，先不記成「送過了」，接回來才會補送最新角度
     const turn = lampTurn(S.up);
     view.localAim += clamp(angDiff(view.mouseAim, view.localAim), -turn * dt, turn * dt);
-    if (now - lastAimSent > 50) { lastAimSent = now; send({ t: 'aim', v: view.localAim }); }
+    if (net.live && now - lastAimSent > 150 && view.localAim !== lastAimV) { lastAimSent = now; lastAimV = view.localAim; send({ t: 'aim', v: view.localAim }); }
   } else if (S.aim != null) {
     view.localAim += angDiff(S.aim, view.localAim) * Math.min(1, dt * 12);
   }

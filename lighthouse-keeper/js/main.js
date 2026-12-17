@@ -40,7 +40,7 @@ if (!ok3d) {
   setStatus('entry-status', '這個瀏覽器開不了 3D 畫面。請用新版 Chrome、Edge 或 Safari，並打開「硬體加速」。', true);
   $('btn-host').disabled = $('btn-join').disabled = true;
 }
-if (typeof Peer === 'undefined') setStatus('entry-status', '連線元件沒載入，檢查網路後重新整理', true);
+if (typeof supabase === 'undefined') setStatus('entry-status', '連線元件沒載入，檢查網路後重新整理', true);
 
 // 滑鼠 → 燈要轉去哪
 $('stage').addEventListener('pointermove', (e) => {
