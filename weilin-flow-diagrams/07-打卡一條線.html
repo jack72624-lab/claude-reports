@@ -173,7 +173,7 @@
 
   <div class="stage">
     <figure class="chart">
-      <svg id="chart" viewBox="0 0 960 860" role="img" aria-labelledby="chartTitle">
+      <svg id="chart" viewBox="0 0 960 940" role="img" aria-labelledby="chartTitle">
         <title id="chartTitle">打卡流程：員工、系統、老闆與行政三條線</title>
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -215,7 +215,7 @@
   </div>
 
   <footer>
-    照系統 2026-11-21 的規則和預設設定畫：上班 09:00、一天做 8 小時、午休 12:00–13:00 扣 1 小時、晚餐 18:00–19:00 扣 30 分鐘、忘了打卡 7 天內可以自己補登。這幾個數字在系統的設定頁可以改，而且有生效日：改了只管之後、不改過去。改了這頁的例子要跟著改。
+    請假補證明照 2026-12-18 的規則畫。其餘照系統 2026-11-21 的規則和預設設定畫：上班 09:00、一天做 8 小時、午休 12:00–13:00 扣 1 小時、晚餐 18:00–19:00 扣 30 分鐘、忘了打卡 7 天內可以自己補登。這幾個數字在系統的設定頁可以改，而且有生效日：改了只管之後、不改過去。改了這頁的例子要跟著改。
   </footer>
 </div>
 
@@ -241,6 +241,8 @@ const NODES = {
   leave:   { lane: 0, row: 9, t: '請假',                  s: '只列這個人能請的假' },
   needok:  { lane: 1, row: 9, t: '事假或補休？',          s: '要核准；其他假送出就算' },
   approve: { lane: 2, row: 9, t: '老闆准，或退回',        s: '行政只能代請，不能准' },
+  proofAsk:  { lane: 2, row: 10, t: '要請假證明',           s: '老闆隨時可以要；假結束 30 天內' },
+  proofSend: { lane: 0, row: 10, t: '傳照片或 PDF',         s: '特休、補休、事假、生理假不用附' },
 };
 const LANES = ['員工・LINE 打卡頁', '系統自己判斷', '老闆・行政・電腦'];
 
@@ -303,13 +305,15 @@ const STORIES = [
       ['board', '老闆在出勤頁看到這一天和這條提醒。'],
     ] },
   { id: 'leave', label: '請假',
-    ledger: ['假別', '要不要核准', '狀態'],
+    ledger: ['假別', '要不要核准', '狀態', '證明'],
     steps: [
       ['leave', '在 LINE 打卡頁的「我的出勤」請事假。只列這個人能請的假：生理假、產假、流產假、產檢假只給女同仁。', { 假別: '事假' }],
       ['needok', '事假和補休要核准；特休、病假這些送出就算，直接寫進紀錄。', { 要不要核准: '要', 狀態: '!等核准' }],
       ['approve', '老闆准，或退回（退回一定要寫原因）。行政不能准假。', { 狀態: '請好了' }],
       ['record', '准了才算請假。'],
       ['board', '老闆和行政在出勤頁看得到誰哪天請假。老闆代請的假直接成立；行政代請的假一樣要等老闆准。'],
+      ['proofAsk', '假請好之後，老闆可以隨時向員工要證明（12-18 起）。特休、補休、事假、生理假不用附；假結束 30 天後就不能再收。老闆的通知合成一則，一件一行。', { 證明: '!老闆要了' }],
+      ['proofSend', '員工送出請假時可以先附，之後也能在 LINE 傳照片或 PDF 補上。', { 證明: '已附' }],
     ] },
 ];
 
@@ -333,7 +337,7 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // 泳道底和標題
 for (let i = 0; i < 3; i++) {
-  $('lanes').append(el('rect', { class: 'lane-bg', x: LANE_X[i] - 148, y: 16, width: 296, height: 828, rx: 12 }));
+  $('lanes').append(el('rect', { class: 'lane-bg', x: LANE_X[i] - 148, y: 16, width: 296, height: 906, rx: 12 }));
   $('lanes').append(el('text', { class: 'lane-title', x: LANE_X[i], y: 46, 'text-anchor': 'middle' }, LANES[i]));
 }
 
